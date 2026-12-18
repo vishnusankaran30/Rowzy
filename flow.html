@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="__LANG__"><meta charset="utf-8">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(data:font/woff2;base64,__FONT__) format("woff2"); }
+  @font-face { font-family: Tamil; font-weight: 100 900; src: url(data:font/woff2;base64,__TAMIL__) format("woff2"); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
+    font: 16px/1.45 Outfit, Tamil, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #f5f2ff; }
+  body { display: grid; grid-template-columns: 330px 1fr; gap: 0 20px; }
+  aside { display: flex; flex-direction: column; min-height: 0; padding: 4px 4px 10px; }
+  #code { position: relative; overflow-y: auto; min-height: 0; margin-bottom: 12px; padding: 3px; scrollbar-width: thin; scrollbar-color: #5d5890 transparent; }
+  h2 { margin: 2px 0 5px; font-size: 14px; font-weight: 600; color: #ff9ecb; }
+  ol { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 5px; }
+  ol button { width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 8px 10px;
+    border: 0; border-radius: 8px; background: #2a2940; color: inherit; cursor: pointer;
+    font: 14px/1.45 "Source Code Pro", Consolas, monospace; overflow-wrap: anywhere; }
+  ol button:hover { background: #3a3858; }
+  ol button[aria-current] { background: #f5f2ff; color: #1b1a2b; }
+  ol b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #5d5890; color: #fff;
+    font: 600 13px/22px Outfit, Tamil, "Segoe UI", sans-serif; text-align: center; }
+  ol button[aria-current] b { background: #b7a1ff; color: #1b1a2b; }
+  #text { margin: 0 0 6px; min-height: 4.4em; }
+  #note { margin: 0; color: #b4b0cc; }
+  code { font: 0.9em "Source Code Pro", Consolas, monospace; background: #2a2940; border-radius: 4px; padding: 1px 4px; }
+  #text, #note, nav { flex: none; }
+  nav { display: flex; gap: 10px; margin-top: auto; padding-top: 12px; }
+  nav button { flex: 1; padding: 9px 0; border: 0; border-radius: 8px; background: #2a2940; color: inherit; font: inherit;
+    cursor: pointer; box-shadow: inset 0 1px 0 #ffffff20, 0 3px 0 #100f1c, 0 6px 10px #0006; }
+  nav button:active { transform: translateY(3px); box-shadow: 0 1px 2px #0006; }
+  nav button:disabled { opacity: .45; cursor: default; }
+  nav #next { background: #b7a1ff; color: #1b1a2b; font-weight: 600; box-shadow: inset 0 1px 0 #ffffff80, 0 3px 0 #7862c9, 0 6px 10px #0006; }
+  button:focus-visible { outline: 3px solid #ffbe4d; outline-offset: 2px; }
+  #stage { min-width: 0; min-height: 0; overflow: hidden; }
+  canvas { display: block; }
+  @media (max-width: 720px) {
+    body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    #stage { order: -1; }
+    body { grid-template-rows: minmax(0, 1fr) minmax(0, 58%); }
+    ol { gap: 3px; margin-bottom: 6px; } ol button { padding: 5px 8px; font-size: 13px; }
+    #text { min-height: 3em; }
+  }
+</style>
+<aside>
+  <div id="code" aria-label="The query. The numbers show the order in which it runs."></div>
+  <p id="text" aria-live="polite"></p>
+  <p id="note" aria-live="polite"></p>
+  <nav><button id="back">Back</button><button id="play">Play</button><button id="next">Next</button></nav>
+</aside>
+<div id="stage" role="img" aria-label="3D view of the rows at this step"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</html>

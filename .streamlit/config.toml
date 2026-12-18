@@ -1,0 +1,24 @@
+[theme]
+base = "dark"
+primaryColor = "#b7a1ff"
+backgroundColor = "#1b1a2b"
+secondaryBackgroundColor = "#2a2940"
+textColor = "#f5f2ff"
+borderColor = "#4a4768"
+font = "Outfit, Noto Sans Tamil, sans-serif"
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/Outfit.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Noto Sans Tamil"
+url = "app/static/NotoSansTamil.woff2"
+weight = "100 900"
+style = "normal"
+unicodeRange = "U+0B80-0BFF, U+200C-200D"
+
+[server]
+enableStaticServing = true
